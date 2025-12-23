@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackathon Registration | CodeSprint 2024</title>
+    <meta name="description" content="Register for CodeSprint 2024 - The ultimate college hackathon experience">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: hsl(240, 20%, 4%);
+            --bg-secondary: hsl(240, 15%, 8%);
+            --bg-card: hsl(240, 12%, 10%);
+            --border-color: hsl(240, 10%, 18%);
+            --accent-primary: hsl(280, 100%, 65%);
+            --accent-secondary: hsl(200, 100%, 60%);
+            --accent-glow: hsl(280, 100%, 70%);
+            --text-primary: hsl(0, 0%, 98%);
+            --text-secondary: hsl(240, 5%, 65%);
+            --text-muted: hsl(240, 5%, 45%);
+            --error: hsl(0, 85%, 60%);
+            --success: hsl(145, 80%, 50%);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background:
+                radial-gradient(ellipse at 20% 20%, hsla(280, 100%, 50%, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, hsla(200, 100%, 50%, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, hsla(260, 100%, 40%, 0.05) 0%, transparent 70%);
+            z-index: -1;
+            animation: pulse 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 0.8;
+                transform: scale(1);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 520px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, hsla(280, 100%, 65%, 0.2), hsla(200, 100%, 60%, 0.2));
+            border: 1px solid hsla(280, 100%, 65%, 0.3);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent-primary);
+            margin-bottom: 1.25rem;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2rem, 6vw, 2.75rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-primary) 50%, var(--accent-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .form-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow:
+                0 25px 50px -12px hsla(0, 0%, 0%, 0.5),
+                0 0 0 1px hsla(280, 100%, 65%, 0.05),
+                inset 0 1px 0 hsla(0, 0%, 100%, 0.03);
+            backdrop-filter: blur(20px);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        label .required {
+            color: var(--accent-primary);
+            margin-left: 0.25rem;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        input::placeholder {
+            color: var(--text-muted);
+        }
+
+        input:hover,
+        select:hover {
+            border-color: hsla(280, 100%, 65%, 0.4);
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--accent-primary);
+            box-shadow:
+                0 0 0 3px hsla(280, 100%, 65%, 0.15),
+                0 0 20px hsla(280, 100%, 65%, 0.1);
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23a0a0a0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 1.25rem;
+            padding-right: 2.5rem;
+        }
+
+        select option {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            padding: 0.5rem;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 500px) {
+            .row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border: none;
+            border-radius: 0.75rem;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: 'Space Grotesk', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, hsla(0, 0%, 100%, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow:
+                0 10px 40px hsla(280, 100%, 65%, 0.35),
+                0 0 60px hsla(280, 100%, 65%, 0.15);
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .footer-text a {
+            color: var(--accent-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .footer-text a:hover {
+            color: var(--accent-secondary);
+            text-decoration: underline;
+        }
+
+        /* Decorative elements */
+        .decoration {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        .decoration-1 {
+            top: 10%;
+            right: 10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, hsla(280, 100%, 50%, 0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .decoration-2 {
+            bottom: 15%;
+            left: 5%;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, hsla(200, 100%, 50%, 0.08) 0%, transparent 70%);
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-20px) scale(1.05);
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 640px) {
+            body {
+                padding: 1.5rem 1rem;
+            }
+
+            .form-card {
+                padding: 1.5rem;
+                border-radius: 1.25rem;
+            }
+
+            .header {
+                margin-bottom: 2rem;
+            }
+
+            h1 {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="decoration decoration-1"></div>
+    <div class="decoration decoration-2"></div>
+
+    <main class="container">
+        <header class="header">
+            <span class="badge">🚀 Limited Spots Available</span>
+            <h1>CodeSprint 2026</h1>
+            <p class="subtitle">Join the ultimate 48-hour hackathon experience. Build, innovate, and compete with the
+                best minds.</p>
+        </header>
+
+        <form class="form-card" action="<%=data? "/update/"+data._id : "/add-data" %>" method="POST">
+            <div class="form-group">
+                <label for="fullname">Full Name<span class="required">*</span></label>
+                <input type="text" id="fullname" name="fullname" value="<%= data? data.fullname : "" %>" placeholder="Enter your full name" required
+                    maxlength="100">
+            </div>
+
+            <div class="form-group">
+                <label for="email">College Email<span class="required">*</span></label>
+                <input type="email" id="email" name="email" value="<%= data? data.email : "" %>" placeholder="yourname@college.edu" required maxlength="255">
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label for="branch">Branch/Department<span class="required">*</span></label>
+                    <select id="branch" name="branch" required>
+                        <option value="" disabled selected>Select branch</option>
+                        <option value="cse" <%= data?.branch==="cse"? "selected" : "" %>>Computer Science</option>
+                        <option value="it" <%= data?.branch==="it"? "selected" : "" %>>Information Technology</option>
+                        <option value="ece" <%= data?.branch==="ece"? "selected" : "" %>>Electronics & Comm.</option>
+                        <option value="eee" <%= data?.branch==="eee"? "selected" : "" %>>Electrical Engineering</option>
+                        <option value="mech" <%= data?.branch==="mech"? "selected" : "" %>>Mechanical Engineering</option>
+                        <option value="civil" <%= data?.branch==="civil"? "selected" : "" %>>Civil Engineering</option>
+                        <option value="other" <%= data?.branch==="other"? "selected" : "" %>>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="year">Year of Study<span class="required">*</span></label>
+                    <select id="year" name="year" required>
+                        <option value="" disabled selected>Select year</option>
+                        <option value="1" <%= data?.year==="1" ? "selected" : "" %>>1st Year</option>
+                        <option value="2" <%= data?.year==="2" ? "selected" : "" %>>2nd Year</option>
+                        <option value="3" <%= data?.year==="3" ? "selected" : "" %>>3rd Year</option>
+                        <option value="4" <%= data?.year==="4" ? "selected" : "" %>>4th Year</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number<span class="required">*</span></label>
+                <input type="tel" id="phone" name="phone" value="<%= data? data.phone : "" %>" placeholder="+91 9876543210" required
+                    pattern="[+]?[0-9\s\-]{10,15}" maxlength="15">
+            </div>
+
+            <button type="submit" class="submit-btn">
+                <%= data? "Update Now" : "Register Now" %>
+            </button>
+
+            <p class="footer-text">
+                By registering, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+            </p>
+        </form>
+    </main>
+</body>
+
+</html>
