@@ -48,7 +48,7 @@ app.post("/update/:id",async (req,resp)=>{
     try{
         const data=await formModel.findByIdAndUpdate(id,req.body,{new:true});
         if(data){
-            resp.send("<h1>Your Data is updated</h1>");
+            resp.render("updateSuccess",{id: data._id});
         }else{
             resp.send("<h1>Please try again</h1>");
         }
